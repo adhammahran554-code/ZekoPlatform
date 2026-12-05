@@ -1,0 +1,245 @@
+﻿
+/* =====================================
+   ZEKO PLATFORM - EXAM RESULTS
+   Laptop | Tablet | Mobile
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+.results-container {
+    width: min(95%, 1250px);
+    margin: 35px auto;
+    padding-bottom: 40px;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Header ===== */
+
+.results-header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 22px rgba(30, 58, 138, 0.15);
+    overflow-wrap: anywhere;
+}
+
+    .results-header h2 {
+        font-size: clamp(21px, 2.5vw, 29px);
+        font-weight: 800;
+        margin: 0 0 10px;
+    }
+
+    .results-header p {
+        font-size: 15px;
+        opacity: 0.9;
+        margin: 0 0 18px;
+    }
+
+    .results-header h3 {
+        display: inline-block;
+        background: rgba(255,255,255,0.16);
+        padding: 11px 18px;
+        border-radius: 10px;
+        font-size: 16px;
+        margin: 0;
+    }
+
+/* ===== Table Container ===== */
+
+.results-table-container {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e5eaf3;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.06);
+    -webkit-overflow-scrolling: touch;
+}
+
+    /* ===== Table ===== */
+
+    .results-table-container table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+    .results-table-container thead {
+        background: #eff6ff;
+    }
+
+    .results-table-container th {
+        color: #1e3a8a;
+        font-size: 14px;
+        font-weight: 800;
+        padding: 18px 14px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .results-table-container td {
+        padding: 17px 14px;
+        text-align: center;
+        color: #334155;
+        font-size: 14px;
+        border-bottom: 1px solid #edf0f5;
+        white-space: nowrap;
+    }
+
+    .results-table-container tbody tr {
+        transition: background 0.2s ease;
+    }
+
+        .results-table-container tbody tr:hover {
+            background: #f8fbff;
+        }
+
+        .results-table-container tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+    /* ===== Degree ===== */
+
+    .results-table-container td strong {
+        display: inline-block;
+        background: #dcfce7;
+        color: #15803d;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 800;
+    }
+
+/* ===== Back Button ===== */
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 25px;
+    padding: 12px 24px;
+    background: #1e3a8a;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.25s ease;
+}
+
+    .back-btn:hover {
+        background: #2563eb;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 992px) {
+
+    .results-container {
+        width: 96%;
+        margin: 28px auto;
+    }
+
+    .results-header {
+        padding: 25px;
+    }
+
+    .results-table-container th,
+    .results-table-container td {
+        padding: 15px 12px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .results-container {
+        width: 100%;
+        margin: 20px auto;
+        padding: 0 12px 30px;
+    }
+
+    .results-header {
+        padding: 20px;
+        border-radius: 14px;
+        margin-bottom: 20px;
+    }
+
+        .results-header h2 {
+            font-size: 21px;
+        }
+
+        .results-header p {
+            font-size: 13px;
+        }
+
+        .results-header h3 {
+            font-size: 14px;
+            padding: 9px 13px;
+        }
+
+    .results-table-container {
+        border-radius: 12px;
+    }
+
+        .results-table-container table {
+            min-width: 620px;
+        }
+
+        .results-table-container th {
+            font-size: 12px;
+            padding: 14px 10px;
+        }
+
+        .results-table-container td {
+            font-size: 12px;
+            padding: 14px 10px;
+        }
+
+            .results-table-container td strong {
+                font-size: 12px;
+                padding: 6px 10px;
+            }
+
+    .back-btn {
+        display: flex;
+        width: 100%;
+        padding: 13px;
+        margin-top: 20px;
+    }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 360px) {
+
+    .results-container {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .results-header {
+        padding: 16px;
+    }
+
+        .results-header h2 {
+            font-size: 19px;
+        }
+
+        .results-header h3 {
+            font-size: 12px;
+        }
+}

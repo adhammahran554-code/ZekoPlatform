@@ -1,0 +1,138 @@
+﻿@using ZekoPlatform.ViewModels
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Add Student";
+}
+
+<link rel="stylesheet" href="~/css/AddstudentView.css" />
+
+<div class="add-student-page">
+    <div class="student-container">
+
+        <div class="form-header">
+           
+
+            <h2>Add New Student</h2>
+            <p>Create a new student account on Zeko Platform</p>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="Register"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <!-- Display all validation errors -->
+            <div asp-validation-summary="ModelOnly" class="error-message"></div>
+            <!-- Full Name -->
+            <div class="form-group">
+                <label asp-for="name">Full Name</label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-person"></i>
+
+                    <input asp-for="name"
+                           type="text"
+                           placeholder="Enter student's full name"
+                           required />
+                </div>
+
+                <span asp-validation-for="name"
+                      class="error-message">
+                </span>
+            </div>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label asp-for="username">Username</label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-at"></i>
+
+                    <input asp-for="username"
+                           type="text"
+                           placeholder="Enter username"
+                           required />
+                </div>
+
+                <span asp-validation-for="username"
+                      class="error-message">
+                </span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label asp-for="password">Password</label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-lock"></i>
+
+                    <input asp-for="password"
+                           type="password"
+                           placeholder="Create a password"
+                           autocomplete="new-password"
+                           required />
+                </div>
+
+                <span asp-validation-for="password"
+                      class="error-message">
+                </span>
+            </div>
+
+            <!-- Grade -->
+            <div class="form-group">
+                <label asp-for="grade">Student Grade</label>
+
+                <div class="input-wrapper">
+                    <i class="bi bi-mortarboard"></i>
+
+                    <select asp-for="grade" required>
+                        <option value="">Select student grade</option>
+                        <option value="Middle three">Middle three</option>
+                        <option value="Senior one">Senior one</option>
+                        <option value="Senior two general">Senior two general</option>
+                        <option value="Senior two baccaloria">Senior two baccaloria</option>
+                        <option value="Senior three">Senior three</option>
+                        <option value="Senior three statistics">Senior three statistics</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Teacher">Teacher</option>
+                    </select>
+                </div>
+
+                <span asp-validation-for="grade"
+                      class="error-message">
+                </span>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-btn">
+                <i class="bi bi-person-plus"></i>
+                Add Student
+            </button>
+
+            <!-- Back -->
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="back-link">
+
+                <i class="bi bi-arrow-left"></i>
+                Back to Dashboard
+            </a>
+
+        </form>
+
+    </div>
+</div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<!-- jQuery Validation -->
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+
+<!-- Unobtrusive Validation -->
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+
+}

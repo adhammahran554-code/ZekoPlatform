@@ -1,0 +1,194 @@
+﻿@using System.Security.Claims
+@{
+    // ---- بيانات الطالب: من الـ Claims أو من ViewData (للتجربة) ----
+    var isAuth = User?.Identity?.IsAuthenticated ?? false;
+
+    var studentName = User?.FindFirst("FullName")?.Value ?? "";
+
+    var gradeRaw = User?.FindFirst("Grade")?.Value ?? "";
+
+    var gradeText = gradeRaw switch
+    {
+        "1" => "الصف الأول الثانوي",
+        "2" => "الصف الثاني الثانوي",
+        "3" => "الصف الثالث الثانوي",
+        null or "" => null,
+        _ => gradeRaw
+    };
+    var avatarUrl = User?.FindFirst("Avatar")?.Value ?? ViewData["AvatarUrl"]?.ToString();
+    var initial = string.IsNullOrWhiteSpace(studentName) ? "ز" : studentName.Trim()[0].ToString();
+
+    // ---- تمييز الرابط النشط في القائمة ----
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    string Active(string c) => string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) ? "is-active" : "";
+    string? Current(string c) => string.Equals(controller, c, StringComparison.OrdinalIgnoreCase) ? "page" : null;
+}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1E6FFF" />
+    <title>@(ViewData["Title"] is string t && t.Length > 0 ? t + " | " : "")طلاب الزيكو</title>
+    <link rel="icon" type="image/x-icon" href="/assets/logo.png" />
+
+    <!-- خطوط عربية كرتونية: Lalezar للعناوين وBaloo Bhaijaan 2 للنص -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Lalezar&display=swap" />
+          <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/mathlive/dist/mathlive-static.css" />
+
+<script defer
+        src="https://cdn.jsdelivr.net/npm/mathlive"></script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>document.documentElement.classList.add('js');</script>
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
+
+    <!-- ================= الشريط العلوي ================= -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+
+            <button class="nav-toggle" type="button" id="navToggle"
+                    aria-label="فتح القائمة" aria-expanded="false" aria-controls="mainNav">
+                <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>
+            </button>
+
+            <!-- اسم المنصة + الشخصية الكرتونية -->
+            <a class="brand" asp-area="" asp-controller="Home" asp-action="Index" id="brand"
+               aria-label="طلاب الزيكو – الصفحة الرئيسية">
+                <svg class="brand-mascot" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true" focusable="false">
+                    <circle cx="32" cy="39" r="20" fill="#FFC93C" stroke="#08235C" stroke-width="3" />
+                    <circle cx="19" cy="50" r="4" fill="#FF5A5F" opacity=".55" />
+                    <circle cx="45" cy="50" r="4" fill="#FF5A5F" opacity=".55" />
+                    <circle cx="25" cy="44" r="3" fill="#08235C" />
+                    <circle cx="39" cy="44" r="3" fill="#08235C" />
+                    <path d="M26 50q6 6 12 0" fill="none" stroke="#08235C" stroke-width="3" stroke-linecap="round" />
+                    <path d="M6 23 32 10l26 13-26 13Z" fill="#0B2C73" stroke="#08235C" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M19 30v7c8 5 18 5 26 0v-7" fill="#1148B8" stroke="#08235C" stroke-width="3" stroke-linejoin="round" />
+                    <path d="M57 24v13" stroke="#FF5A5F" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="57" cy="40" r="3.5" fill="#FF5A5F" stroke="#08235C" stroke-width="2" />
+                </svg>
+                <span class="brand-text">
+                    <span class="brand-name" aria-hidden="true">
+                        <span class="w-1"><span class="l1">ط</span><span class="l2">ل</span><span class="l3">ا</span><span class="l4">ب</span></span>
+                        <span class="w-2"><span class="l2">ا</span><span class="l1">ل</span><span class="l3">ز</span><span class="l4">ي</span><span class="l1">ك</span><span class="l2">و</span></span>
+                    </span>
+                    <span class="visually-hidden">طلاب الزيكو</span>
+                    <span class="brand-tagline">منصة طلاب الثانوية العامة</span>
+                </span>
+            </a>
+
+            <!-- القائمة: شريط أفقي على الشاشات الكبيرة / قائمة جانبية على الموبايل -->
+            <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+                <div class="drawer-head">
+                    <span class="drawer-title">قائمة الزيكو </span>
+                    <button class="drawer-close" type="button" id="navClose" aria-label="إغلاق القائمة">✕</button>
+                </div>
+
+                <ul class="nav-list">
+                    <li><a class="nav-link @Active("Home")" aria-current="@Current("Home")" asp-area="" asp-controller="Home" asp-action="Index"><span class="nav-ico" aria-hidden="true">🏠</span>الرئيسية</a></li>
+                    
+                </ul>
+
+                <!-- بطاقة الطالب داخل القائمة الجانبية (موبايل فقط) -->
+                <div class="drawer-user">
+                    @if (isAuth)
+                    {
+                        <div class="user-card">
+                            <span class="avatar avatar-lg" aria-hidden="true">
+                                @if (!string.IsNullOrEmpty(avatarUrl))
+                                {
+                                    <img src="@avatarUrl" alt="" width="56" height="56" />
+                                }
+                                else
+                                {
+
+                                    <span>@initial</span>
+                                }
+                            </span>
+                            <div class="user-meta">
+                                <strong class="user-name">@studentName</strong>
+                                @if (gradeText != null)
+                                {
+                                    <span class="grade-badge">@gradeText</span>
+                                }
+                            </div>
+                        </div>
+                        <form asp-area="" asp-controller="Authentication" asp-action="Logout" method="post">
+                            <button type="submit" class="btn btn-red btn-block">تسجيل الخروج</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a class="btn btn-yellow btn-block" asp-area="" asp-controller="Authentication" asp-action="Login"><span aria-hidden="true">🔑</span> تسجيل الدخول</a>
+                    }
+                </div>
+            </nav>
+
+            <!-- منطقة المستخدم في الشريط -->
+            <div class="header-user">
+                @if (isAuth)
+                {
+                    <div class="user-chip">
+                        <span class="avatar" aria-hidden="true">
+                            @if (!string.IsNullOrEmpty(avatarUrl))
+                            {
+                                <img src="@avatarUrl" alt="" width="46" height="46" />
+                            }
+                            else
+                            {
+
+                                <span>@initial</span>
+                            }
+                        </span>
+                        <span class="user-meta">
+                            <strong class="user-name">@studentName</strong>
+                            @if (gradeText != null)
+                            {
+                                <span class="grade-badge">@gradeText</span>
+                            }
+                        </span>
+                    </div>
+                    <form class="logout-form" asp-area="" asp-controller="Authentication" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-sm btn-red" aria-label="تسجيل الخروج" title="تسجيل الخروج">خروج</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="btn btn-yellow" asp-area="" asp-controller="Authentication" asp-action="Login"><span aria-hidden="true">🔑</span><span class="btn-label">تسجيل الدخول</span></a>
+                }
+            </div>
+        </div>
+
+        <!-- زخارف كرتونية صغيرة -->
+        <span class="deco deco-1" aria-hidden="true">⭐</span>
+        <span class="deco deco-2" aria-hidden="true">✏️</span>
+        <span class="deco deco-3" aria-hidden="true">☁️</span>
+    </header>
+
+    <div class="nav-overlay" id="navOverlay" hidden></div>
+
+    <!-- ================= المحتوى ================= -->
+    <main class="site-main" id="main">
+        @RenderBody()
+    </main>
+
+    <!-- ================= التذييل ================= -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p class="footer-brand">طلاب الزيكو فوق <span aria-hidden="true">🎓</span></p>
+@*             <p class="footer-note">© @DateTime.Now.Year جميع الحقوق محفوظة — نذاكر بمرح ونتفوق بجد</p>
+ *@        </div>
+    </footer>
+
+    <div class="toast-region" id="toastRegion" role="status" aria-live="polite"></div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

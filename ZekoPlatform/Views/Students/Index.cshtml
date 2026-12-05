@@ -1,0 +1,209 @@
+﻿@model IEnumerable<ZekoPlatform.Models.Exams>
+
+@{
+    ViewData["Title"] = "My Exams";
+}
+
+<link rel="stylesheet" href="~/css/ExamsForStudent.css" asp-append-version="true" />
+
+<div class="student-exams-page">
+
+    <header class="student-header">
+        <div class="brand">
+            <div class="brand-logo">Z</div>
+            <div>
+                <h2>ZEKO</h2>
+                <span>STUDENT PLATFORM</span>
+            </div>
+        </div>
+
+        <div class="header-label">
+            <span class="status-dot"></span>
+            Student Dashboard
+        </div>
+    </header>
+
+    <main class="exams-content">
+
+        <section class="welcome-section">
+            <div>
+                <span class="welcome-tag">YOUR LEARNING SPACE</span>
+                <h1>Available Exams</h1>
+                <p>Choose your exam and do your best. Good luck!</p>
+            </div>
+
+            <div class="welcome-icon">📝</div>
+        </section>
+
+        <section class="exams-heading">
+            <div>
+                <h2>My Exams</h2>
+                <p>Exams available for your grade</p>
+            </div>
+
+            <span class="exam-count">
+                @(Model?.Count() ?? 0) Exams
+            </span>
+        </section>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="exams-grid">
+
+                @foreach (var exam in Model)
+                {
+                    var attempt = exam.ExamAttempts?
+                        .FirstOrDefault(a => a.StudentUsername == User.Identity!.Name);
+
+                    <article class="exam-card">
+
+                        <div class="card-top">
+                            <div class="exam-icon">📘</div>
+                            <span class="grade-badge">@exam.Grade</span>
+                        </div>
+
+                        <div class="exam-info">
+                            <h3>@exam.Name</h3>
+                            <p>Test your knowledge and check your progress.</p>
+                        </div>
+
+                        <div class="exam-details">
+
+                            <div class="detail-item">
+                                <span class="detail-icon">❓</span>
+                                <div>
+                                    <small>Questions</small>
+                                    <strong>@exam.NumberOfQuestions</strong>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">🏆</span>
+                                <div>
+                                    <small>Total Degree</small>
+                                    <strong>@exam.Questions.Sum(q => q.Degree)</strong>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">🕒</span>
+                                <div>
+                                    <small>Start Time</small>
+                                    <strong>@exam.Start.ToString("dd MMM yyyy - hh:mm tt")</strong>
+                                </div>
+                            </div>
+
+                            <div class="detail-item">
+                                <span class="detail-icon">🏁</span>
+                                <div>
+                                    <small>End Time</small>
+                                    <strong>@exam.End.ToString("dd MMM yyyy - hh:mm tt")</strong>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="exam-card-footer">
+
+                            @* Student has already submitted the exam *@
+                            @if (attempt != null && attempt.IsSubmitted)
+                            {
+                                <div class="completed-result">
+
+                                    <span class="exam-status completed">
+                                        Completed
+                                    </span>
+
+                                    <div class="student-score">
+                                        <span>YOUR DEGREE</span>
+                                        <strong>@attempt.Degree</strong>
+                                    </div>
+
+                                    <div class="submitted-time">
+                                        <span>Submitted At</span>
+                                        <strong>
+                                            @(attempt.SubmittedAt?.ToString("dd MMM yyyy - hh:mm tt") ?? "Not available")
+                                        </strong>
+                                    </div>
+
+                                </div>
+
+                         
+                            }
+
+                            @* Student has an attempt but has not submitted it *@
+                            else if (attempt != null)
+                            {
+                                <span class="exam-status available">
+                                    In Progress
+                                </span>
+
+                                <a asp-controller="Students"
+                                   asp-action="StartExam"
+                                   asp-route-id="@exam.Id"
+                                   class="start-btn">
+                                    Continue Exam <span>→</span>
+                                </a>
+                            }
+
+                            @* Exam has not started yet *@
+                            else if (DateTime.Now < exam.Start)
+                            {
+                                <span class="exam-status upcoming">
+                                    Upcoming
+                                </span>
+
+                                <button class="start-btn" disabled>
+                                    Not Started Yet
+                                </button>
+                            }
+
+                            @* Exam has ended *@
+                            else if (DateTime.Now > exam.End)
+                            {
+                                <span class="exam-status closed">
+                                    Closed
+                                </span>
+
+                                <button class="start-btn" disabled>
+                                    Exam Closed
+                                </button>
+                            }
+
+                            @* Exam is available *@
+                            else
+                            {
+                                <span class="exam-status available">
+                                    Available Now
+                                </span>
+
+                                <a asp-controller="Students"
+                                   asp-action="StartExam"
+                                   asp-route-id="@exam.Id"
+                                   class="start-btn">
+                                    Start Exam <span>→</span>
+                                </a>
+                            }
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+                <div class="empty-icon">📚</div>
+                <h3>No Exams Available</h3>
+                <p>There are no exams assigned to your grade right now.</p>
+            </div>
+        }
+
+    </main>
+
+    <footer class="student-footer">
+        <p>© @DateTime.Now.Year ZEKO Students Platform</p>
+        <span>Learn • Practice • Succeed</span>
+    </footer>
+
+</div>

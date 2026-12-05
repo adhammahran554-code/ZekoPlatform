@@ -1,0 +1,97 @@
+﻿@using ZekoPlatform.Models
+@model IEnumerable<Accounts>
+@{
+    ViewData["Title"] = "All Students";
+    int counter = 1;
+}
+
+<link rel="stylesheet" href="~/css/GetAllUSer.css" />
+
+<div class="users-page">
+
+    <div class="users-header">
+        <div>
+            <h2>All Students</h2>
+            <p>Manage registered students on Zeko Platform.</p>
+        </div>
+    </div>
+
+    <div class="users-container">
+
+        <div class="table-header">
+            <h3>Students List</h3>
+            <span class="total-users">
+                Total: @Model.Count()
+            </span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="users-table">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Username</th>
+                        <th>Grade</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        foreach (var user in Model)
+                        {
+                            <tr>
+                                <td>@counter</td>
+
+                                <td class="student-name">
+                                    @user.name
+                                </td>
+
+                                <td class="username">
+                                    @user.UserName
+                                </td>
+
+                                <td>
+                                    <span class="grade-badge">
+                                        @user.Grade
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <form asp-controller="Admin"
+                                          asp-action="Deleteaccount"
+                                          asp-route-username="@user.UserName"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit" class="delete-btn">
+                                            <i class="bi bi-trash3"></i>
+                                            Delete
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+
+                            counter++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="5" class="empty-state">
+                                No students found.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,263 @@
+﻿
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeko Students | Home</title>
+
+    <link rel="stylesheet" href="~/css/HomePage.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+
+    <main class="main-container">
+
+        <!-- Decorative Shapes -->
+        <div class="decoration star star-one">✦</div>
+        <div class="decoration star star-two">✦</div>
+        <div class="decoration circle circle-one"></div>
+        <div class="decoration circle circle-two"></div>
+
+        <!-- Teacher Section -->
+        <section class="teacher-section">
+
+            <div class="teacher-image-wrapper">
+                <!-- Replace teacher.jpg with your teacher image -->
+                <img src="~/Assets/MrZakaria.jpeg" alt="Teacher" class="teacher-image">
+                <span class="teacher-badge">
+                    <i class="fa-solid fa-star"></i>
+                </span>
+            </div>
+
+            <h1 class="welcome-title">
+                Welcome to <span>MR.Zakaria Students</span>
+            </h1>
+
+            <p class="welcome-description">
+                Learn, Practice and Achieve Your Dreams!
+            </p>
+
+            <div class="welcome-decoration">
+                <span>Let's Start Learning</span>
+                <i class="fa-solid fa-arrow-down"></i>
+            </div>
+
+        </section>
+
+        <!-- Main Cards -->
+        <section class="services-section">
+            
+           
+                @if (User.FindFirst("Grade")?.Value == "Admin")
+                {
+                <a class="service-card grade-card" asp-controller="Admin" asp-action="AddstudentView">
+
+                    <div class="card-icon grade-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">TRACK YOUR PROGRESS</span>
+                        <h2>Add students</h2>
+                        <p>for admin only can add studens , create username and password</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>View My Grade</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                
+
+                    <i class="fa-solid fa-award grade-icon-bg"></i>
+
+                </a>
+
+                <a asp-controller="Admin" asp-action="GetAllUSer" class="service-card grade-card">
+
+                    <div class="card-icon grade-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">TRACK YOUR PROGRESS</span>
+                        <h2>show all users</h2>
+                        <p>for admin only , All students data , delete students</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>View My Grade</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                    <i class="fa-solid fa-award grade-icon-bg"></i>
+
+                </a>
+                }
+
+                else if (User.FindFirst("Grade")?.Value == "Teacher")
+                {
+                <a class="service-card grade-card">
+
+                    <div class="card-icon grade-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">TRACK YOUR PROGRESS</span>
+                        <h2>Upload coures</h2>
+                        <p>only Teacher can make exams and uploade courses</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>make video courses</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                
+
+                    <i class="fa-solid fa-award grade-icon-bg"></i>
+
+                </a>
+
+                <a class="service-card grade-card" asp-controller="Exams" asp-action="createExam">
+
+                    <div class="card-icon grade-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">TRACK YOUR PROGRESS</span>
+                        <h2>Uploade Exams</h2>
+                        <p>only Teacher can make exams and uploade courses</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>make digital exams</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                
+
+                    <i class="fa-solid fa-award grade-icon-bg"></i>
+
+                </a>
+
+
+                <a class="service-card grade-card" asp-controller="Exams" asp-action="Index">
+
+                    <div class="card-icon grade-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">TRACK YOUR PROGRESS</span>
+                        <h2>Show All Exams</h2>
+                        <p>only Teacher can make exams and uploade courses</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>make digital exams</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                
+
+                    <i class="fa-solid fa-award grade-icon-bg"></i>
+
+                </a>
+
+               
+                }
+
+                else
+                {
+                <a href="lectures.html" class="service-card lectures-card">
+
+                    <div class="card-icon lectures-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">LEARN & DISCOVER</span>
+                        <h2>Lectures</h2>
+                        <p>Explore your lessons and learn something new every day.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Explore Lectures</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                    <i class="fa-solid fa-book-open-bg"></i>
+
+                </a>
+
+
+                <a asp-controller="Students" asp-action="Index" class="service-card exams-card">
+
+                    <div class="card-icon exams-icon">
+                        <i class="fa-solid fa-file-circle-check"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">CHALLENGE YOURSELF</span>
+                        <h2>Exams</h2>
+                        <p>Test your knowledge and discover how much you have learned.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>Start Exams</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                    <i class="fa-solid fa-pencil-bg"></i>
+
+                </a>
+            
+                <a href="my-grade.html" class="service-card grade-card">
+
+                    <div class="card-icon grade-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div class="card-content">
+                        <span class="card-label">TRACK YOUR PROGRESS</span>
+                        <h2>My Grade</h2>
+                        <p>Check your exam results, grades, and academic progress.</p>
+                    </div>
+
+                    <div class="card-footer">
+                        <span>View My Grade</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+
+                
+
+                    <i class="fa-solid fa-award grade-icon-bg"></i>
+
+                </a>
+                }
+            </section>
+
+        <!-- Bottom Message -->
+        <section class="bottom-message">
+            <div class="message-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <p>Every lesson brings you one step closer to success!</p>
+        </section>
+
+    </main>
+
+    
+    <script src="~/js/HomePage.js"></script>
+
+</body>
+</html>

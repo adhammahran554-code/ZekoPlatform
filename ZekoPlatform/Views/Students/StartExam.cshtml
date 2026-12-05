@@ -1,0 +1,397 @@
+﻿
+@model ZekoPlatform.ViewModels.SolveExamViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "ZEKO Exam";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>ZEKO | @Model.ExamName</title>
+
+    <link rel="stylesheet"
+          href="~/css/SolveExam.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="exam-page">
+
+        <!-- HEADER -->
+        <header class="exam-header">
+
+            <div class="brand">
+
+                <div class="brand-logo">Z</div>
+
+                <div class="brand-info">
+                    <h2>ZEKO</h2>
+                    <span>STUDENTS PLATFORM</span>
+                </div>
+
+            </div>
+
+            <div class="exam-title">
+
+                <span class="exam-label">YOUR EXAM</span>
+
+                <h3>@Model.ExamName</h3>
+
+                <small class="exam-grade">
+                    @Model.Grade
+                </small>
+
+            </div>
+
+            @if (!Model.IsSubmitted)
+            {
+                <div class="timer-box">
+
+                    <span class="timer-label">TIME LEFT</span>
+
+                    <div class="timer">
+
+                        <span class="timer-icon">◷</span>
+
+                        <strong id="timer"
+                                data-remaining-seconds="@Model.RemainingSeconds">
+                            Loading...
+                        </strong>
+
+                    </div>
+
+                </div>
+            }
+            else
+            {
+                <div class="completed-badge">
+                    <span>✓</span>
+                    COMPLETED
+                </div>
+            }
+
+        </header>
+
+
+        <main class="exam-container">
+
+            @if (Model.IsSubmitted)
+            {
+                <!-- FINAL RESULT -->
+
+                <section class="result-box">
+
+                    <div class="result-icon">🏆</div>
+
+                    <div class="result-info">
+
+                        <span>EXAM COMPLETED</span>
+
+                        <h2>Your Exam Result</h2>
+
+                        <p>
+                            @Model.ExamName - @Model.Grade
+                        </p>
+
+                    </div>
+
+                    <div class="result-degree">
+
+                        <strong>@Model.Degree</strong>
+
+                        <span>/ @Model.TotalDegree</span>
+
+                    </div>
+
+                </section>
+            }
+            else
+            {
+                <!-- MOTIVATION -->
+
+                <div class="motivation-box">
+
+                    <span class="motivation-icon">💪</span>
+
+                    <div>
+
+                        <strong id="motivationText">
+                            شد حيلك يا بطل!
+                        </strong>
+
+                        <p>
+                            Stay focused. Believe in yourself.
+                            You can do it!
+                        </p>
+
+                    </div>
+
+                </div>
+            }
+
+
+            <!-- PROGRESS -->
+
+            <section class="progress-section">
+
+                <div class="progress-info">
+
+                    <span>
+                        @(Model.IsSubmitted ? "Exam Review" : "Exam Progress")
+                    </span>
+
+                    <strong>
+
+                        <span id="currentQuestion">
+                            @(Model.IsSubmitted ? Model.Questions.Count : 1)
+                        </span>
+
+                        /
+
+                        <span id="totalQuestions">
+                            @Model.Questions.Count
+                        </span>
+
+                    </strong>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div class="progress-fill"
+                         id="progressFill"
+                         style="width:@(Model.IsSubmitted ? "100%" : "0%")">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXAM FORM -->
+
+            <form id="examForm"
+                  asp-controller="Students"
+                  asp-action="SubmitExam"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                @if (!Model.IsSubmitted)
+                {
+                    <input type="hidden"
+                           name="AttemptId"
+                           value="@Model.AttemptId" />
+                }
+
+
+                <div id="questionsContainer">
+
+                    @for (int i = 0; i < Model.Questions.Count; i++)
+                    {
+                        var question = Model.Questions[i];
+
+                        <section class="question-card"
+                                 data-question="@i"
+                                 style="display:@(Model.IsSubmitted || i == 0 ? "block" : "none")">
+
+                            <!-- QUESTION HEADER -->
+
+                            <div class="question-header">
+
+                                <span class="question-number">
+                                    QUESTION @(i + 1)
+                                </span>
+
+                                <span class="question-count">
+                                    Question @(i + 1) of @Model.Questions.Count
+                                </span>
+
+                            </div>
+
+
+                            <!-- QUESTION ID -->
+
+                            @if (!Model.IsSubmitted)
+                            {
+                                <input type="hidden"
+                                       name="Answers[@i].QuestionId"
+                                       value="@question.Id" />
+                            }
+
+
+                            <!-- QUESTION TEXT -->
+
+                            <h2 class="question-text">
+                                @question.QuestionText
+                            </h2>
+
+
+                            <!-- CHOICES -->
+
+                            <div class="choices-list">
+
+                                @for (int j = 0; j < question.Choices.Count; j++)
+                                {
+                                    var choice = question.Choices[j];
+
+                                    string resultClass = "";
+
+                                    if (Model.IsSubmitted)
+                                    {
+                                        if (choice.IsCorrect)
+                                        {
+                                            resultClass = "correct-choice";
+                                        }
+                                        else if (choice.IsSelected)
+                                        {
+                                            resultClass = "wrong-choice";
+                                        }
+                                    }
+
+                                    <label class="choice-option @resultClass">
+
+                                        <input type="radio"
+                                               name="Answers[@i].ChoiceId"
+                                               value="@choice.Id"
+                                               checked="@choice.IsSelected"
+                                               disabled="@Model.IsSubmitted" />
+
+                                        <span class="choice-letter">
+                                            @((char)('A' + j))
+                                        </span>
+
+                                        <span class="choice-text">
+                                            @choice.ChoiceText
+                                        </span>
+
+
+                                        @if (Model.IsSubmitted && choice.IsCorrect)
+                                        {
+                                            <span class="choice-check">
+                                                ✓
+                                            </span>
+                                        }
+                                        else if (Model.IsSubmitted && choice.IsSelected)
+                                        {
+                                            <span class="choice-check wrong-mark">
+                                                ✕
+                                            </span>
+                                        }
+                                        else if (!Model.IsSubmitted)
+                                        {
+                                            <span class="choice-check">
+                                                ✓
+                                            </span>
+                                        }
+
+                                    </label>
+                                }
+
+                            </div>
+
+
+                            <!-- QUESTION RESULT -->
+
+                            @if (Model.IsSubmitted)
+                            {
+                                <div class="question-result">
+
+                                    <span>Question Degree</span>
+
+                                    <strong>
+                                        @question.EarnedDegree /
+                                        @question.Degree
+                                    </strong>
+
+                                </div>
+                            }
+
+                        </section>
+                    }
+
+                </div>
+
+
+                <!-- NAVIGATION BUTTONS -->
+
+                @if (!Model.IsSubmitted)
+                {
+                    <div class="navigation-buttons">
+
+                        <button type="button"
+                                class="nav-btn previous-btn"
+                                id="previousBtn"
+                                disabled>
+
+                            ← Previous
+
+                        </button>
+
+
+                        <button type="button"
+                                class="nav-btn next-btn"
+                                id="nextBtn">
+
+                            Next Question →
+
+                        </button>
+
+
+                        <button type="submit"
+                                class="nav-btn submit-btn"
+                                id="submitBtn"
+                                style="display:none">
+
+                            Submit Exam ✓
+
+                        </button>
+
+                    </div>
+                }
+                else
+                {
+                    <div class="navigation-buttons result-navigation">
+
+                        <a asp-controller="Students"
+                           asp-action="Index"
+                           class="nav-btn back-btn">
+
+                            ← Back to Exams
+
+                        </a>
+
+                    </div>
+                }
+
+            </form>
+
+
+            <!-- FOOTER -->
+
+            <footer class="exam-footer">
+
+                <span>ZEKO STUDENTS PLATFORM</span>
+
+                <span>
+                    Do your best. Make yourself proud! ⭐
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <script src="~/js/SolveExam.js"
+            asp-append-version="true"></script>
+
+</body>
+</html>

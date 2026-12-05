@@ -1,0 +1,319 @@
+﻿
+/* ==============================
+   General Page
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+.users-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px;
+    background: #f5f7fb;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ==============================
+   Header
+============================== */
+
+.users-header {
+    margin-bottom: 30px;
+}
+
+    .users-header h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 8px;
+    }
+
+    .users-header p {
+        color: #64748b;
+        font-size: 14px;
+        margin: 0;
+    }
+
+/* ==============================
+   Main Container
+============================== */
+
+.users-container {
+    width: 100%;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+/* ==============================
+   Table Header
+============================== */
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+    .table-header h3 {
+        font-size: 19px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+    }
+
+.total-users {
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 9px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ==============================
+   Responsive Table
+============================== */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+}
+
+.users-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+    .users-table thead {
+        background: #f8fafc;
+    }
+
+    .users-table th {
+        padding: 17px 20px;
+        color: #64748b;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        white-space: nowrap;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .users-table td {
+        padding: 18px 20px;
+        color: #475569;
+        font-size: 14px;
+        border-bottom: 1px solid #f1f5f9;
+        vertical-align: middle;
+    }
+
+    .users-table tbody tr {
+        transition: background 0.2s ease;
+    }
+
+        .users-table tbody tr:hover {
+            background: #f8faff;
+        }
+
+        .users-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+/* ==============================
+   Student Name
+============================== */
+
+.student-name {
+    color: #1e293b !important;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.username {
+    color: #64748b;
+    white-space: nowrap;
+}
+
+/* ==============================
+   Grade Badge
+============================== */
+
+.grade-badge {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4f46e5;
+    padding: 7px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==============================
+   Delete Button
+============================== */
+
+.users-table form {
+    margin: 0;
+}
+
+.delete-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    background: #fef2f2;
+    color: #dc2626;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.25s ease;
+}
+
+    .delete-btn:hover {
+        background: #dc2626;
+        color: #ffffff;
+    }
+
+    .delete-btn:focus-visible {
+        outline: 3px solid #fca5a5;
+        outline-offset: 3px;
+    }
+
+/* ==============================
+   Empty State
+============================== */
+
+.empty-state {
+    text-align: center;
+    padding: 45px 15px !important;
+    color: #94a3b8 !important;
+    font-size: 15px !important;
+}
+
+/* ==============================
+   Laptop Screens
+============================== */
+
+@media (max-width: 1200px) {
+    .users-page {
+        padding: 28px;
+    }
+
+    .users-container {
+        padding: 22px;
+    }
+
+    .users-table th,
+    .users-table td {
+        padding: 15px;
+    }
+}
+
+/* ==============================
+   Tablets
+============================== */
+
+@media (max-width: 768px) {
+    .users-page {
+        padding: 20px;
+    }
+
+    .users-header h2 {
+        font-size: 24px;
+    }
+
+    .users-container {
+        padding: 18px;
+    }
+
+    .table-header h3 {
+        font-size: 17px;
+    }
+
+    .users-table {
+        min-width: 600px;
+    }
+}
+
+/* ==============================
+   Mobile Phones
+============================== */
+
+@media (max-width: 480px) {
+    .users-page {
+        padding: 12px;
+    }
+
+    .users-header {
+        margin-bottom: 20px;
+    }
+
+        .users-header h2 {
+            font-size: 22px;
+        }
+
+        .users-header p {
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+    .users-container {
+        padding: 14px;
+        border-radius: 10px;
+    }
+
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+        .table-header h3 {
+            font-size: 16px;
+        }
+
+    .total-users {
+        font-size: 12px;
+        padding: 7px 12px;
+    }
+
+    .users-table {
+        min-width: 560px;
+    }
+
+        .users-table th {
+            padding: 13px;
+            font-size: 11px;
+        }
+
+        .users-table td {
+            padding: 14px 13px;
+            font-size: 13px;
+        }
+
+    .delete-btn {
+        padding: 8px 11px;
+        font-size: 11px;
+    }
+
+    .grade-badge {
+        padding: 6px 10px;
+        font-size: 11px;
+    }
+}

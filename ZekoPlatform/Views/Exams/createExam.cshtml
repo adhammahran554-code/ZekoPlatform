@@ -1,0 +1,257 @@
+﻿@model ZekoPlatform.ViewModels.CreateExamViewModel
+
+@{
+    ViewData["Title"] = "Create Exam";
+}
+
+<link rel="stylesheet"
+      href="~/css/CreateExams.css"
+      asp-append-version="true" />
+
+<div class="exam-container">
+
+    <!-- Exam Header -->
+    <div class="exam-header">
+        <div>
+            <span class="exam-subtitle">ZEKO PLATFORM</span>
+            <h2>Create New Exam</h2>
+            <p>Create your exam and add questions with their correct answers.</p>
+        </div>
+
+        <div class="exam-icon">📝</div>
+    </div>
+
+    <form asp-controller="Exams"
+          asp-action="Create"
+          method="post"
+          id="examForm">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary">
+        </div>
+
+        <!-- Exam Information -->
+        <div class="exam-card">
+
+            <div class="section-title">
+                <span class="section-number">01</span>
+
+                <div>
+                    <h3>Exam Information</h3>
+                    <p>Enter the basic exam details</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label asp-for="Name">Exam Name</label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Example: Mathematics Exam" />
+
+                    <span asp-validation-for="Name"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Grade">Grade</label>
+
+                    <select asp-for="Grade" class="form-control">
+                        <option value="">Select Grade</option>
+                        <option value="Senior one">Senior one</option>
+                        <option value="Senior two general">Senior two general</option>
+                        <option value="Senior two baccaloria">Senior two baccaloria</option>
+                        <option value="Senior three">Senior three</option>
+                        <option value="Senior three statistics">Senior three statistics</option>
+                    </select>
+
+                    <span asp-validation-for="Grade"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NumberOfQuestions">
+                        Number Of Questions
+                    </label>
+
+                    <input asp-for="NumberOfQuestions"
+                           type="number"
+                           min="1"
+                           max="100"
+                           class="form-control"
+                           placeholder="Enter number of questions" />
+
+                    <span asp-validation-for="NumberOfQuestions"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Start">Start Date &amp; Time</label>
+
+                    <input asp-for="Start"
+                           type="datetime-local"
+                           class="form-control" />
+
+                    <span asp-validation-for="Start"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="End">End Date &amp; Time</label>
+
+                    <input asp-for="End"
+                           type="datetime-local"
+                           class="form-control" />
+
+                    <span asp-validation-for="End"
+                          class="field-error"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Questions Section -->
+        <div class="exam-card questions-section">
+
+            <div class="questions-header">
+
+                <div class="section-title">
+                    <span class="section-number">02</span>
+
+                    <div>
+                        <h3>Exam Questions</h3>
+                        <p>Add questions and select the correct answer</p>
+                    </div>
+                </div>
+
+                <button type="button"
+                        class="add-question-btn"
+                        id="addQuestion">
+                    <span>+</span> Add Question
+                </button>
+
+            </div>
+
+            <div id="questionsContainer">
+
+                @for (int i = 0; i < Model.Questions.Count; i++)
+                {
+                    <div class="question-card">
+
+                        <div class="question-header">
+                            <h4>Question @(i + 1)</h4>
+
+                            <button type="button"
+                                    class="remove-question">
+                                Remove
+                            </button>
+                        </div>
+
+                        <!-- Question Text -->
+                        <div class="form-group">
+                            <label>Question Text</label>
+
+                            <textarea asp-for="Questions[i].QuestionText"
+                                      class="form-control question-input"
+                                      placeholder="Write your question here..."
+                                      rows="3"></textarea>
+
+                            <span asp-validation-for="Questions[i].QuestionText"
+                                  class="field-error"></span>
+                        </div>
+
+                        <!-- Question Degree -->
+                        <div class="form-group degree-group">
+                            <label>Question Degree</label>
+
+                            <input asp-for="Questions[i].Degree"
+                                   type="number"
+                                   min="1"
+                                   class="form-control degree-input" />
+
+                            <span asp-validation-for="Questions[i].Degree"
+                                  class="field-error"></span>
+                        </div>
+
+                        <!-- Choices -->
+                        <div class="choices-title">
+                            Choices
+                            <span>Select the correct answer</span>
+                        </div>
+
+                        <div class="choices-container">
+
+                            @for (int j = 0; j < 4; j++)
+                            {
+                                <div class="choice-row">
+
+                                    <span class="choice-letter">
+                                        @("ABCD"[j])
+                                    </span>
+
+                                    <input asp-for="Questions[i].Choices[j]"
+                                           class="form-control choice-input"
+                                           placeholder="Enter choice..." />
+
+                                    <label class="correct-label">
+
+                                        <input type="radio"
+                                               name="Questions[@i].CorrectChoiceIndex"
+                                               value="@j"
+                                               checked="@(Model.Questions[i].CorrectChoiceIndex == j)"
+                                               required />
+
+                                        <span>Correct</span>
+
+                                    </label>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="empty-questions" id="emptyMessage">
+                No questions added yet. Click Add Question to start.
+            </div>
+
+        </div>
+
+        <!-- Submit Section -->
+        <div class="submit-section">
+
+            <div class="submit-info">
+                <strong>Ready to create your exam?</strong>
+
+                <p>
+                    Make sure all questions have four choices
+                    and one correct answer.
+                </p>
+            </div>
+
+            <button type="submit" class="create-exam-btn">
+                Create Exam
+                <span>→</span>
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- JavaScript Files -->
+<partial name="_ValidationScriptsPartial" />
+
+<script src="~/js/CreateExams.js"
+        asp-append-version="true"></script>
+
+                

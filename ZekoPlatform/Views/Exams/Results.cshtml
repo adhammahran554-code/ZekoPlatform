@@ -1,0 +1,81 @@
+﻿@model List<ExamAttempts>
+
+@{
+    ViewData["Title"] = "Exam Results";
+}
+<link rel="stylesheet"
+      href="~/css/ExamResults.css"
+      asp-append-version="true" />
+<div class="results-container">
+
+    <div class="results-header">
+        <h2>@ViewBag.ExamName</h2>
+        <p>Students Exam Results</p>
+    </div>
+
+    <div class="results-table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Student Name</th>
+                    <th>Degree</th>
+                    <th>Time Taken</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @if (Model.Any())
+                {
+                    int counter = 1;
+
+                    foreach (var attempt in Model)
+                    {
+                        <tr>
+                            <td>@counter</td>
+                            <td>@attempt.StudentName</td>
+
+                            <td>
+                                <strong>@attempt.Degree</strong>
+                            </td>
+
+                            <td>
+                                @if (attempt.SubmittedAt.HasValue)
+                                {
+                                    var duration =
+                                        attempt.SubmittedAt.Value - attempt.StartedAt;
+
+                                    @duration.ToString(@"hh\:mm\:ss")
+                                }
+                                else
+                                {
+                                    <span>--</span>
+                                }
+                            </td>
+
+                            <td>
+                                @(attempt.SubmittedAt?.ToString("dd MMM yyyy - hh:mm tt") ?? "--")
+                            </td>
+                        </tr>
+
+                        counter++;
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5">
+                            No students have submitted this exam yet.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <a asp-action="Index" class="back-btn">
+        Back to Exams
+    </a>
+
+</div>

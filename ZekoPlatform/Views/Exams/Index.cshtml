@@ -1,0 +1,200 @@
+﻿@model IEnumerable<ZekoPlatform.Models.Exams>
+
+@{
+    ViewData["Title"] = "All Exams";
+}
+
+<link rel="stylesheet"
+      href="~/css/ExamIndex.css"
+      asp-append-version="true" />
+
+<div class="exams-page">
+
+    <!-- Page Header -->
+    <div class="page-header">
+
+        <div class="header-content">
+            <span class="header-subtitle">ZEKO PLATFORM</span>
+
+            <h1>All Exams</h1>
+
+            <p>Manage and organize all your examinations in one place.</p>
+        </div>
+
+        <a asp-controller="Exams"
+           asp-action="createExam"
+           class="create-exam-btn">
+            <span>+</span>
+            Create New Exam
+        </a>
+
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats-container">
+
+        <div class="stat-card">
+            <div class="stat-icon exams-icon">📝</div>
+
+            <div class="stat-info">
+                <span>Total Exams</span>
+                <h2>@Model.Count()</h2>
+            </div>
+        </div>
+
+     
+
+    </div>
+
+    <!-- Exams Section -->
+    <div class="exams-section">
+
+        <div class="section-header">
+
+            <div>
+                <h2>Examination List</h2>
+                <p>View and manage your created exams.</p>
+            </div>
+
+            <span class="exam-count">
+                @Model.Count() Exams
+            </span>
+
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="table-wrapper">
+
+                <table class="exams-table">
+
+                    <thead>
+                        <tr>
+                           
+                            <th>Exam Name</th>
+                            <th>Grade</th>
+                            <th>Questions</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Actions</th>
+                            <th>Results</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+
+                        @foreach (var exam in Model)
+                        {
+                            <tr>
+
+                               
+                                <td>
+                                    <div class="exam-name">
+                                        <div class="exam-small-icon">📝</div>
+
+                                        <span>@exam.Name</span>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="grade-badge">
+                                        @exam.Grade
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="questions-number">
+                                        @exam.NumberOfQuestions Questions
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="date-info" dir="ltr">
+                                        @exam.Start.ToString("dd MMM yyyy",
+                                            System.Globalization.CultureInfo.InvariantCulture)
+
+                                        <small>
+                                            @exam.Start.ToString("hh:mm tt",
+                                                System.Globalization.CultureInfo.InvariantCulture)
+                                        </small>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="date-info" dir="ltr">
+                                        @exam.End.ToString("dd MMM yyyy",
+                                            System.Globalization.CultureInfo.InvariantCulture)
+
+                                        <small>
+                                            @exam.End.ToString("hh:mm tt",
+                                                System.Globalization.CultureInfo.InvariantCulture)
+                                        </small>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="action-buttons">
+
+                                        <a asp-controller="Exams"
+                                           asp-action="Edit"
+                                           asp-route-id="@exam.Id"
+                                           class="edit-btn">
+                                            Edit
+                                        </a>
+
+                                        <form asp-controller="Exams"
+                                              asp-action="Delete"
+                                              asp-route-id="@exam.Id"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="delete-btn">
+                                                Delete
+                                            </button>
+                                            <td>
+                                                <a asp-action="Results"
+                                                   asp-route-id="@exam.Id"
+                                                   class="results-btn">
+                                                    View Results
+                                                </a>
+                                            </td>
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-state">
+
+                <div class="empty-icon">📝</div>
+
+                <h3>No Exams Available</h3>
+
+                <p>You haven't created any exams yet.</p>
+
+                <a asp-controller="Exams"
+                   asp-action="createExam"
+                   class="create-exam-btn">
+                    Create Your First Exam
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>

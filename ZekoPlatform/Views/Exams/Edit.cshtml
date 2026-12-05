@@ -1,0 +1,379 @@
+﻿
+@model ZekoPlatform.ViewModels.CreateExamViewModel
+
+@{
+    ViewData["Title"] = "Edit Exam";
+}
+
+<link rel="stylesheet"
+      href="~/css/EditExam.css"
+      asp-append-version="true" />
+
+<div class="exam-container">
+
+    <div class="exam-header">
+        <div>
+            <span class="exam-subtitle">ZEKO PLATFORM</span>
+            <h2>Edit Exam</h2>
+            <p>Update your exam information, questions and correct answers.</p>
+        </div>
+
+        <div class="exam-icon">✏️</div>
+    </div>
+
+    <form asp-controller="Exams"
+          asp-action="SaveEdit"
+          method="post"
+          id="examForm">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <div asp-validation-summary="ModelOnly"
+             class="validation-summary">
+        </div>
+
+        <!-- Exam Information -->
+
+        <div class="exam-card">
+
+            <div class="section-title">
+                <span class="section-number">01</span>
+
+                <div>
+                    <h3>Exam Information</h3>
+                    <p>Update the basic exam details</p>
+                </div>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group full-width">
+                    <label asp-for="Name">Exam Name</label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Example: Mathematics Exam" />
+
+                    <span asp-validation-for="Name"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Grade">Grade</label>
+
+                    <select asp-for="Grade" class="form-control">
+                        <option value="">Select Grade</option>
+                        <option value="Senior one">Senior one</option>
+                        <option value="Senior two general">Senior two general</option>
+                        <option value="Senior two baccaloria">Senior two baccaloria</option>
+                        <option value="Senior three">Senior three</option>
+                        <option value="Senior three statistics">Senior three statistics</option>
+                    </select>
+
+                    <span asp-validation-for="Grade"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="NumberOfQuestions">
+                        Number Of Questions
+                    </label>
+
+                    <input asp-for="NumberOfQuestions"
+                           type="number"
+                           min="1"
+                           max="100"
+                           class="form-control"
+                           id="numberOfQuestions" />
+
+                    <span asp-validation-for="NumberOfQuestions"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="Start">Start Date & Time</label>
+
+                    <input asp-for="Start"
+                           type="datetime-local"
+                           class="form-control" />
+
+                    <span asp-validation-for="Start"
+                          class="field-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="End">End Date & Time</label>
+
+                    <input asp-for="End"
+                           type="datetime-local"
+                           class="form-control" />
+
+                    <span asp-validation-for="End"
+                          class="field-error"></span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Questions -->
+
+        <div class="exam-card questions-section">
+
+            <div class="questions-header">
+
+                <div class="section-title">
+                    <span class="section-number">02</span>
+
+                    <div>
+                        <h3>Exam Questions</h3>
+                        <p>Edit questions and select the correct answer</p>
+                    </div>
+                </div>
+
+                <button type="button"
+                        class="add-question-btn"
+                        id="addQuestion">
+                    <span>+</span> Add Question
+                </button>
+
+            </div>
+
+            <div id="questionsContainer">
+
+                @for (int i = 0; i < Model.Questions.Count; i++)
+                {
+                    <div class="question-card">
+
+                        <div class="question-header">
+                            <h4>Question @(i + 1)</h4>
+
+                            <button type="button"
+                                    class="remove-question">
+                                Remove
+                            </button>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Question Text</label>
+
+                            <textarea name="Questions[@i].QuestionText"
+                                      id="Questions_@(i)__QuestionText"
+                                      class="form-control question-input"
+                                      placeholder="Write your question here..."
+                                      rows="3">@Model.Questions[i].QuestionText</textarea>
+
+                            <span class="field-error"></span>
+                        </div>
+
+                        <div class="form-group degree-group">
+                            <label>Question Degree</label>
+
+                            <input name="Questions[@i].Degree"
+                                   id="Questions_@(i)__Degree"
+                                   type="number"
+                                   min="1"
+                                   class="form-control degree-input"
+                                   value="@Model.Questions[i].Degree" />
+                        </div>
+
+                        <div class="choices-title">
+                            Choices
+                            <span>Select the correct answer</span>
+                        </div>
+
+                        <div class="choices-container">
+
+                            @for (int j = 0; j < 4; j++)
+                            {
+                                var choiceValue =
+                                    Model.Questions[i].Choices != null &&
+                                    Model.Questions[i].Choices.Count > j
+                                        ? Model.Questions[i].Choices[j]
+                                        : "";
+
+                                <div class="choice-row">
+
+                                    <span class="choice-letter">
+                                        @("ABCD"[j])
+                                    </span>
+
+                                    <input name="Questions[@i].Choices[@j]"
+                                           id="Questions_@(i)__Choices_@(j)"
+                                           class="form-control choice-input"
+                                           placeholder="Enter choice..."
+                                           value="@choiceValue" />
+
+                                    <label class="correct-label">
+
+                                        <input type="radio"
+                                               name="Questions[@i].CorrectChoiceIndex"
+                                               value="@j"
+                                               checked="@(Model.Questions[i].CorrectChoiceIndex == j)"
+                                               required />
+
+                                        <span>Correct</span>
+
+                                    </label>
+
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="empty-questions"
+                 id="emptyMessage"
+                 style="display:none;">
+                No questions added yet. Click Add Question to start.
+            </div>
+
+        </div>
+
+        <!-- Submit -->
+
+        <div class="submit-section">
+
+            <div class="submit-info">
+                <strong>Ready to save your changes?</strong>
+
+                <p>
+                    Review your exam details and correct answers before updating.
+                </p>
+            </div>
+
+            <button type="submit" class="create-exam-btn">
+                Save Changes
+                <span>✓</span>
+            </button>
+
+        </div>
+
+    </form>
+</div>
+
+<!-- Template for new questions -->
+
+<template id="questionTemplate">
+
+    <div class="question-card">
+
+        <div class="question-header">
+            <h4>Question</h4>
+
+            <button type="button" class="remove-question">
+                Remove
+            </button>
+        </div>
+
+        <div class="form-group">
+            <label>Question Text</label>
+
+            <textarea class="form-control question-input"
+                      data-name="Questions[__INDEX__].QuestionText"
+                      data-id="Questions___INDEX___QuestionText"
+                      placeholder="Write your question here..."
+                      rows="3"></textarea>
+        </div>
+
+        <div class="form-group degree-group">
+            <label>Question Degree</label>
+
+            <input type="number"
+                   min="1"
+                   class="form-control degree-input"
+                   data-name="Questions[__INDEX__].Degree"
+                   data-id="Questions___INDEX___Degree"
+                   value="1" />
+        </div>
+
+        <div class="choices-title">
+            Choices
+            <span>Select the correct answer</span>
+        </div>
+
+        <div class="choices-container">
+
+            <div class="choice-row">
+                <span class="choice-letter">A</span>
+
+                <input class="form-control choice-input"
+                       data-name="Questions[__INDEX__].Choices[0]"
+                       data-id="Questions___INDEX___Choices_0"
+                       placeholder="Enter choice..." />
+
+                <label class="correct-label">
+                    <input type="radio"
+                           data-radio="Questions[__INDEX__].CorrectChoiceIndex"
+                           value="0"
+                           required />
+                    <span>Correct</span>
+                </label>
+            </div>
+
+            <div class="choice-row">
+                <span class="choice-letter">B</span>
+
+                <input class="form-control choice-input"
+                       data-name="Questions[__INDEX__].Choices[1]"
+                       data-id="Questions___INDEX___Choices_1"
+                       placeholder="Enter choice..." />
+
+                <label class="correct-label">
+                    <input type="radio"
+                           data-radio="Questions[__INDEX__].CorrectChoiceIndex"
+                           value="1"
+                           required />
+                    <span>Correct</span>
+                </label>
+            </div>
+
+            <div class="choice-row">
+                <span class="choice-letter">C</span>
+
+                <input class="form-control choice-input"
+                       data-name="Questions[__INDEX__].Choices[2]"
+                       data-id="Questions___INDEX___Choices_2"
+                       placeholder="Enter choice..." />
+
+                <label class="correct-label">
+                    <input type="radio"
+                           data-radio="Questions[__INDEX__].CorrectChoiceIndex"
+                           value="2"
+                           required />
+                    <span>Correct</span>
+                </label>
+            </div>
+
+            <div class="choice-row">
+                <span class="choice-letter">D</span>
+
+                <input class="form-control choice-input"
+                       data-name="Questions[__INDEX__].Choices[3]"
+                       data-id="Questions___INDEX___Choices_3"
+                       placeholder="Enter choice..." />
+
+                <label class="correct-label">
+                    <input type="radio"
+                           data-radio="Questions[__INDEX__].CorrectChoiceIndex"
+                           value="3"
+                           required />
+                    <span>Correct</span>
+                </label>
+            </div>
+
+        </div>
+
+    </div>
+
+</template>
+
+<partial name="_ValidationScriptsPartial" />
+
+<script src="~/js/EditExam.js"
+        asp-append-version="true"></script>

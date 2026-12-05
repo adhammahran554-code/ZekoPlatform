@@ -1,0 +1,217 @@
+﻿@model ZekoPlatform.ViewModels.USerViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Zeko | Student Login";
+}
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/Login.css" />
+    <link rel="icon" type="image/x-icon" href="~/assets/logo.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="background-shapes">
+        <span class="shape shape-one"></span>
+        <span class="shape shape-two"></span>
+        <span class="shape shape-three"></span>
+    </div>
+
+    <main class="login-container">
+
+        <section class="login-card">
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+
+                <h1>
+                    Welcome to MR.Zakaria Students<span>.</span>
+                </h1>
+
+                <p>YOUR JOURNEY TO SUCCESS</p>
+
+            </div>
+
+            <form asp-controller="Authentication"
+                  asp-action="SaveLogin"
+                  method="post"
+                  id="loginForm">
+
+                @Html.AntiForgeryToken()
+
+                <!-- General Errors -->
+                <div asp-validation-summary="ModelOnly"
+                     class="server-error">
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+
+                    <label asp-for="username">
+                        Username
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-regular fa-user input-icon"></i>
+
+                        <input asp-for="username"
+                               type="text"
+                               id="username"
+                               placeholder="Enter your username"
+                               autocomplete="username" />
+
+                    </div>
+
+                    <span asp-validation-for="username"
+                          class="error-message">
+                    </span>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="form-group">
+
+                    <label asp-for="password">
+                        Password
+                    </label>
+
+                    <div class="input-wrapper">
+
+                        <i class="fa-solid fa-lock input-icon"></i>
+
+                        <input asp-for="password"
+                               type="password"
+                               id="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password" />
+
+                        <button type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password">
+
+                            <i class="fa-regular fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                    <span asp-validation-for="password"
+                          class="error-message">
+                    </span>
+
+                </div>
+
+
+                <!-- Remember Me -->
+                <div class="form-options">
+
+                    <label class="remember-label">
+
+                        <input asp-for="rememberme"
+                               type="checkbox" />
+
+                        <span>Remember me</span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button type="submit"
+                        class="login-btn"
+                        id="loginBtn">
+
+                    <span>Login to Your Account</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+            </form>
+
+
+            <div class="login-footer">
+
+                <p>Don't have an account?</p>
+
+                <span>
+                    Contact your school administrator to get your account.
+                </span>
+
+                <span>01286430103</span>
+
+            </div>
+
+
+            <div class="footer-brand">
+
+                <span>
+                    © 2026 Zeko Students. All rights reserved.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <section class="side-content">
+
+            <div class="side-image">
+
+                <img src="~/Assets/logo.png"
+                     alt="Students learning"
+                     asp-append-version="true" />
+
+            </div>
+
+            <div class="side-icon">
+                <i class="fa-solid fa-book-open-reader"></i>
+            </div>
+
+            <h2>
+                Learn. Grow.<br>
+                Achieve More.
+            </h2>
+
+        </section>
+
+    </main>
+
+
+    <!-- jQuery -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- jQuery Validation -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+
+    <!-- Unobtrusive Validation -->
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+
+
+</body>
+</html>
